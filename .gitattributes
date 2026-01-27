@@ -1,2 +1,21 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Ensure Windows batch files use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Ensure PowerShell scripts use CRLF on Windows
+*.ps1 text eol=crlf
+
+# Ensure shell scripts use LF
+*.sh text eol=lf
+*.command text eol=lf
+
+# Python files use LF
+*.py text eol=lf
+
+# Markdown and text files
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf

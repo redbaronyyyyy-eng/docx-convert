@@ -1,121 +1,217 @@
 # Docx Conversion Toolkit
 
-📄 一站式文档转换工具箱 | All-in-one Document Conversion Toolkit
+A unified document conversion toolkit with a Streamlit web interface.
 
 ---
 
-## ✨ 功能特性 | Features
+## Features
 
-1. **Style Swapper** - 从模板文档提取样式，注入到目标文档
-2. **Thesis Formatter (Pandoc)** - Markdown/Docx 转论文格式
-3. **Word Refiner** - 智能修复中英文混排标点、字体
-4. **Image Extractor** - 批量提取 Word 文档中的图片
-5. **Docx → Markdown** - Word 转 Markdown（去除图片）
-6. **MD (Perfect) → Docx** - 高质量 Markdown 转 Docx（支持 LaTeX 公式）
+1. **Style Swapper** - Extract styles from a template document and inject into target document
+2. **Thesis Formatter (Pandoc)** - Convert Markdown/Docx to thesis format
+3. **Word Refiner** - Smart fix for Chinese/English mixed punctuation and fonts (v1.6)
+4. **Image Extractor** - Batch extract images from Word documents
+5. **Docx -> Markdown** - Convert Word to Markdown (strip images)
+6. **MD (Perfect) -> Docx** - High-quality Markdown to Docx (supports LaTeX formulas)
+7. **PDF -> Images** - Convert each page of a PDF to separate images
 
 ---
 
-## 📦 安装 | Installation
+## Installation
 
-### 1. 克隆或下载项目
+### 1. Clone or Download
 
 ```bash
-git clone https://github.com/redbaronyyyyy-eng/docx-convert.git
+git clone https://github.com/YOUR_USERNAME/docx-convert.git
 cd docx-convert
 ```
 
-### 2. 创建虚拟环境
+### 2. Create Virtual Environment
 
+**macOS / Linux:**
 ```bash
 python3 -m venv venv
-source venv/bin/activate  # macOS/Linux
+source venv/bin/activate
 ```
 
-### 3. 安装依赖
+**Windows (CMD):**
+```cmd
+python -m venv venv
+venv\Scripts\activate.bat
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
 
 ```bash
-python3 -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-### 4. 安装 Pandoc（可选，用于格式转换功能）
+### 4. Install Pandoc (Optional, for format conversion)
 
-访问 [Pandoc 官网](https://pandoc.org/installing.html) 下载安装。
+Visit [Pandoc Official Website](https://pandoc.org/installing.html) to download and install.
+
+### 5. Install Poppler (Required for PDF -> Images)
+
+**macOS:**
+```bash
+brew install poppler
+```
+
+**Ubuntu/Debian:**
+```bash
+sudo apt-get install poppler-utils
+```
+
+**Windows:**
+1. Download from: https://github.com/oschwartz10612/poppler-windows/releases
+2. Extract to a folder (e.g., `C:\poppler`)
+3. Add `C:\poppler\Library\bin` to your system PATH
 
 ---
 
-## 🚀 使用方法 | Usage
+## Usage
 
-### 方法一：终端启动
+### Method 1: Terminal / Command Line
 
+**macOS / Linux:**
 ```bash
-cd /你的项目路径/docx-convert
+cd /path/to/docx-convert
 source venv/bin/activate
 streamlit run app.py
 ```
 
-### 方法二：双击 ClickMe.command（macOS）
-
-#### 步骤 1：配置路径
-
-编辑 `ClickMe.command` 文件，将路径改为你的实际项目路径：
-
-```bash
-# ⚠️ 请将下面的路径改成你本机的项目文件夹路径
-cd /YOUR/PROJECT/PATH/HERE  # ← 改成你的路径，如 /Users/yourname/docx-convert
+**Windows (CMD):**
+```cmd
+cd C:\path\to\docx-convert
+venv\Scripts\activate.bat
+streamlit run app.py
 ```
 
-#### 步骤 2：赋予执行权限
-
-打开 **终端（Terminal）** 应用，执行以下命令：
-
-```bash
-chmod +x /你的路径/docx-convert/ClickMe.command
+**Windows (PowerShell):**
+```powershell
+cd C:\path\to\docx-convert
+.\venv\Scripts\Activate.ps1
+streamlit run app.py
 ```
-
-**示例：**
-
-```bash
-chmod +x /Users/yourname/docx-convert/ClickMe.command
-```
-
-#### 步骤 3：双击运行
-
-完成上述配置后，双击 `ClickMe.command` 文件即可自动启动应用。
-
-> 💡 **提示**：首次运行时，macOS 可能会弹出安全提示。请前往「系统设置 → 隐私与安全性」中允许运行。
 
 ---
 
-## 📁 项目结构 | Project Structure
+### Method 2: One-Click Launch Scripts
+
+#### macOS: `ClickMe.command`
+
+1. **Configure Path**: Edit `ClickMe.command` and change the path:
+   ```bash
+   cd /YOUR/PROJECT/PATH/HERE  # Change to your actual path
+   ```
+
+2. **Grant Permission**: Open Terminal and run:
+   ```bash
+   chmod +x /path/to/docx-convert/ClickMe.command
+   ```
+
+3. **Run**: Double-click `ClickMe.command`
+
+> **Note**: On first run, macOS may show a security prompt. Go to "System Settings -> Privacy & Security" to allow.
+
+---
+
+#### Windows: `ClickMe.bat` (Recommended)
+
+1. **Configure Path**: Right-click `ClickMe.bat` -> Edit, and change the path:
+   ```batch
+   cd /d "C:\YOUR\PROJECT\PATH\HERE"
+   ```
+   Change to your actual project folder path, e.g.:
+   ```batch
+   cd /d "C:\Users\YourName\Documents\docx-convert"
+   ```
+
+2. **Run**: Double-click `ClickMe.bat`
+
+---
+
+#### Windows: `ClickMe.ps1` (PowerShell)
+
+1. **Enable Script Execution** (one-time, run as Administrator):
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   ```
+
+2. **Configure Path**: Edit `ClickMe.ps1` and change the path:
+   ```powershell
+   $ProjectPath = "C:\YOUR\PROJECT\PATH\HERE"
+   ```
+
+3. **Run**: Right-click `ClickMe.ps1` -> "Run with PowerShell"
+
+---
+
+## Project Structure
 
 ```
 docx-convert/
-├── app.py              # Streamlit Web 应用主入口
-├── utils.py            # 核心工具函数
-├── requirements.txt    # Python 依赖
-├── ClickMe.command     # macOS 一键启动脚本
-├── .gitignore          # Git 忽略规则
-├── README.md           # 说明文档
-└── src/                # 核心功能脚本
-    ├── 1_A_word_form.py
-    ├── 1_B_MD_to_word_final.py
-    ├── 2_A_extract_image.py
-    ├── 3_MD_sin_to_docx.py
-    └── 9_A_docx_to_MD.py
+├── app.py                  # Streamlit Web app main entry
+├── utils.py                # Core utility functions
+├── requirements.txt        # Python dependencies
+├── ClickMe.command         # macOS one-click launch script
+├── ClickMe.bat             # Windows CMD one-click launch script
+├── ClickMe.ps1             # Windows PowerShell one-click launch script
+├── .gitignore              # Git ignore rules
+├── LICENSE                 # MIT License
+├── README.md               # Documentation
+└── src/                    # Core feature scripts
+    ├── style_swapper.py    # Style injection tool
+    ├── md_to_thesis.py     # MD/Docx to thesis format
+    ├── image_extractor.py  # Extract images from Docx
+    ├── md_to_docx.py       # Perfect MD to Docx converter
+    ├── md_to_docx_legacy.py # Legacy MD to Docx converter
+    ├── docx_to_md.py       # Docx to Markdown converter
+    └── pdf_to_images.py    # PDF to images converter
 ```
 
 ---
 
-## 📝 依赖 | Dependencies
+## Dependencies
 
+### Python Packages
 - Python 3.11+
 - streamlit
 - python-docx
 - watchdog
-- Pandoc（系统级，用于 MD/Docx 转换）
+- pdf2image
+- Pillow
+
+### System Dependencies
+- **Pandoc** - For MD/Docx format conversion
+- **Poppler** - For PDF to images conversion
 
 ---
 
-## 📜 License
+## Troubleshooting
+
+### Windows: "python is not recognized"
+Make sure Python is added to your system PATH during installation.
+
+### Windows: PowerShell script execution error
+Run this command as Administrator:
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+### PDF conversion error: "poppler not found"
+Make sure Poppler is installed and added to your system PATH.
+
+### macOS: "App can't be opened because it is from an unidentified developer"
+Go to System Settings -> Privacy & Security -> Allow the app.
+
+---
+
+## License
 
 MIT License
